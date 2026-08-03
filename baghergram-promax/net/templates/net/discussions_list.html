@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}لیست بحث‌ها{% endblock %}
+
+{% block content %}
+  <h1>لیست بحث‌ها</h1>
+  <ul>
+    {% for discussion in discussions %}
+    <li>
+      <a href="{% url 'discussion_detail' discussion.id %}">{{ discussion.topic }}</a>
+      - تگ‌ها:
+      {% for tag in discussion.tags.all %}
+        <span class="badge bg-secondary">#{{ tag.title }}</span>
+      {% empty %}
+        ندارد
+      {% endfor %}
+    </li>
+    {% empty %}
+    <li>بحثی وجود ندارد.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

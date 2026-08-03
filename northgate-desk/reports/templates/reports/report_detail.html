@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ report.title }} | Northgate Desk{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="badge">{% if report.is_public %}عمومی{% else %}خصوصی{% endif %}</div>
+  <h1 style="margin-top:14px">{{ report.title }}</h1>
+  <div class="meta">
+    <span>بخش: {{ report.category }}</span>
+    <span>نویسنده: {{ report.reporter|default:'ناشناس' }}</span>
+    <span>اولویت: {{ report.priority|default:'-' }}</span>
+  </div>
+  <div class="tile" style="margin-top:18px">
+    <p style="white-space:pre-line; margin:0">{{ report.body }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-soft" href="{% url 'reports:report-list' %}">بازگشت به فهرست</a>
+    <a class="btn btn-soft" href="{% url 'reports:report-update' report.pk %}">ویرایش</a>
+    <a class="btn btn-danger" href="{% url 'reports:report-delete' report.pk %}">حذف</a>
+  </div>
+</div>
+{% endblock %}

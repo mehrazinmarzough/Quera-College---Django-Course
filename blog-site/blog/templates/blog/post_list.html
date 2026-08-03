@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Blog Posts{% endblock %}
+
+{% block content %}
+    {% regroup posts|dictsort:"category" by category as category_list %}
+    {% for cat in category_list %}
+        <h2 class="category-title">{{ cat.grouper | title }}</h2>
+        {% for post in cat.list %}
+            <div class="post-grid">
+                <article class="post-card">
+                    <div class="post-header">
+                        <h2 class="post-title">{{ post.title | title}}</h2>
+                        <span class="post-category">{{ post.category | title }}</span>
+                    </div>
+                    <div class="post-meta">
+                        <span class="post-author">✍ {{ post.author | default_if_none:"Anonymous" }}</span>
+                        <span class="post-time-since">⏳ {{ post.created_at | timesince}} ago</span>
+                        <span class="post-rate">⭐ {{ post.rate | default_if_none:"No rating"}}</span>
+                        <span class="post-is-recommended">
+                            {% if post.rate == 0 %}
+                                👎 Not Recommended
+                            {% elif post.rate > 0 %}
+                                👍 Recommended
+                            {% else %}
+                                ⏳ Unknown
+                            {% endif %}</span>
+                    </div>
+                    <p class="post-content">
+                        {{ post.content | truncatechars:150 }}
+                    </p>
+                    <div class="post-footer">
+                        <span class="word-count">📝 {{ post.content | wordcount }}</span>
+                        <a href="{% url 'post_detail' post.id %}" class="read-more">Read More →</a>
+                    </div>
+                </article>
+
+            </div>
+        {% endfor %}
+    {% endfor %}
+{% endblock %}

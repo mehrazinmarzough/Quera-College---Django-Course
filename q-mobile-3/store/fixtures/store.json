@@ -1,0 +1,210 @@
+[
+	{
+		"model": "store.brand",
+		"pk": 1,
+		"fields": { "name": "Apple", "nationality": "USA" }
+	},
+	{
+		"model": "store.brand",
+		"pk": 2,
+		"fields": { "name": "Samsung", "nationality": "South Korea" }
+	},
+	{
+		"model": "store.brand",
+		"pk": 3,
+		"fields": { "name": "Xiaomi", "nationality": "China" }
+	},
+	{
+		"model": "store.brand",
+		"pk": 4,
+		"fields": { "name": "Nokia", "nationality": "Finland" }
+	},
+	{
+		"model": "store.brand",
+		"pk": 5,
+		"fields": { "name": "Shatel Mobile", "nationality": "Iran" }
+	},
+
+	{
+		"model": "store.mobile",
+		"pk": 1,
+		"fields": {
+			"brand": 1,
+			"model": "iPhone 13",
+			"price": 80000000,
+			"color": "Black",
+			"display_size": 6,
+			"is_available": true,
+			"made_in": "China"
+		}
+	},
+	{
+		"model": "store.mobile",
+		"pk": 2,
+		"fields": {
+			"brand": 1,
+			"model": "iPhone SE",
+			"price": 30000000,
+			"color": "Red",
+			"display_size": 4,
+			"is_available": false,
+			"made_in": "China"
+		}
+	},
+	{
+		"model": "store.mobile",
+		"pk": 3,
+		"fields": {
+			"brand": 2,
+			"model": "Galaxy S22",
+			"price": 70000000,
+			"color": "Purple",
+			"display_size": 6,
+			"is_available": true,
+			"made_in": "South Korea"
+		}
+	},
+	{
+		"model": "store.mobile",
+		"pk": 4,
+		"fields": {
+			"brand": 2,
+			"model": "Galaxy A52",
+			"price": 25000000,
+			"color": "Blue",
+			"display_size": 6,
+			"is_available": false,
+			"made_in": "South Korea"
+		}
+	},
+	{
+		"model": "store.mobile",
+		"pk": 5,
+		"fields": {
+			"brand": 2,
+			"model": "Galaxy Z Flip3",
+			"price": 90000000,
+			"color": "Black",
+			"display_size": 6,
+			"is_available": true,
+			"made_in": "China"
+		}
+	},
+	{
+		"model": "store.mobile",
+		"pk": 6,
+		"fields": {
+			"brand": 3,
+			"model": "Redmi Note 11",
+			"price": 18000000,
+			"color": "Green",
+			"display_size": 6,
+			"is_available": true,
+			"made_in": "China"
+		}
+	},
+	{
+		"model": "store.mobile",
+		"pk": 7,
+		"fields": {
+			"brand": 3,
+			"model": "Mi 11 Lite",
+			"price": 22000000,
+			"color": "Pink",
+			"display_size": 6,
+			"is_available": true,
+			"made_in": "China"
+		}
+	},
+	{
+		"model": "store.mobile",
+		"pk": 8,
+		"fields": {
+			"brand": 3,
+			"model": "Poco X4 Pro",
+			"price": 27000000,
+			"color": "Gray",
+			"display_size": 6,
+			"is_available": false,
+			"made_in": "Iran"
+		}
+	},
+	{
+		"model": "store.mobile",
+		"pk": 9,
+		"fields": {
+			"brand": 4,
+			"model": "Nokia 3310",
+			"price": 2000000,
+			"color": "Blue",
+			"display_size": 2,
+			"is_available": true,
+			"made_in": "Finland"
+		}
+	},
+	{
+		"model": "store.mobile",
+		"pk": 10,
+		"fields": {
+			"brand": 5,
+			"model": "Shatel S1",
+			"price": 1800000,
+			"color": "Gray",
+			"display_size": 5,
+			"is_available": true,
+			"made_in": "Iran"
+		}
+	},
+	{
+		"model": "store.mobile",
+		"pk": 11,
+		"fields": {
+			"brand": 5,
+			"model": "Shatel Mini",
+			"price": 2200000,
+			"color": "Red",
+			"display_size": 5,
+			"is_available": false,
+			"made_in": "Iran"
+		}
+	},
+	{
+		"model": "store.mobile",
+		"pk": 12,
+		"fields": {
+			"brand": 1,
+			"model": "iPhone 14",
+			"price": 90000000,
+			"color": "Blue",
+			"display_size": 6,
+			"is_available": true,
+			"made_in": "USA"
+		}
+	},
+	{
+		"model": "store.mobile",
+		"pk": 13,
+		"fields": {
+			"brand": 2,
+			"model": "Galaxy S23",
+			"price": 85000000,
+			"color": "White",
+			"display_size": 6,
+			"is_available": true,
+			"made_in": "South Korea"
+		}
+	},
+	{
+		"model": "store.mobile",
+		"pk": 14,
+		"fields": {
+			"brand": 3,
+			"model": "Redmi 12",
+			"price": 16000000,
+			"color": "Yellow",
+			"display_size": 6,
+			"is_available": true,
+			"made_in": "Finland"
+		}
+	}
+]

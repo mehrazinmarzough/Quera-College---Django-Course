@@ -1,0 +1,83 @@
+{% extends "store/base.html" %}
+{% block title %}صفحه اصلی | فروشگاه{% endblock %}
+
+{% block content %}
+  <!-- Hero -->
+  <section class="max-w-6xl mx-auto px-4 pt-14 pb-10">
+    <div class="grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="mt-4 text-4xl md:text-5xl font-semibold tracking-tight">
+          به کوئرا<span class="text-slate-400"> استور</span> خوش آمدید
+        </h1>
+        <p class="mt-4 text-slate-600 text-lg">
+          اینجا می‌توانید محصولات فروشگاه را مشاهده و بررسی کنید.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#products" class="px-5 py-3 rounded-xl bg-slate-900 text-white hover:bg-slate-800">
+            مشاهده محصولات
+          </a>
+          <a href="#categories" class="px-5 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50">
+            مشاهده دسته‌بندی‌ها
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="categories" class="max-w-6xl mx-auto px-4 py-10 scroll-mt-12">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-semibold tracking-tight">دسته‌بندی‌ها</h2>
+      </div>
+      <span class="text-sm text-slate-500">{{ categories|length }} مورد</span>
+    </div>
+
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {% for c in categories %}
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 hover:shadow-sm transition">
+          <div class="text-xs text-slate-500">دسته‌بندی</div>
+          <div class="mt-1 font-semibold">{{ c.name }}</div>
+        </div>
+      {% empty %}
+        <div class="text-slate-600">هنوز دسته‌بندی‌ای ثبت نشده است.</div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="max-w-6xl mx-auto px-4 py-10 scroll-mt-12">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-semibold tracking-tight">محصولات</h2>
+      </div>
+      <span class="text-sm text-slate-500">تعداد: {{ products|length }}</span>
+    </div>
+
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {% for p in products %}
+        <a href="{% url 'store:product_detail' p.pk %}" class="group rounded-2xl bg-white border border-slate-200 p-6 hover:shadow-sm transition">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="text-xs text-slate-500">{{ p.category.name }}</div>
+              <div class="mt-1 text-lg font-semibold group-hover:underline">{{ p.name }}</div>
+            </div>
+            <div class="text-sm font-semibold text-slate-900">{{ p.price }} تومان</div>
+          </div>
+
+          <div class="mt-5 pt-5 border-t border-slate-100 text-sm text-slate-600 space-y-1">
+            <div><span class="text-slate-500">کمپانی:</span> {{ p.company.name }}</div>
+            <div><span class="text-slate-500">شهر:</span> {{ p.company.address.city }}</div>
+            <div class="truncate"><span class="text-slate-500">آدرس:</span> {{ p.company.address.postal_address }}</div>
+          </div>
+
+          <div class="mt-5 text-sm text-slate-500">
+            مشاهده جزئیات ←
+          </div>
+        </a>
+      {% empty %}
+        <div class="text-slate-600">هنوز محصولی ثبت نشده است.</div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

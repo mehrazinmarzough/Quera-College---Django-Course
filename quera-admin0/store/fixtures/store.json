@@ -1,0 +1,151 @@
+[
+  {
+    "model": "store.address",
+    "pk": 1,
+    "fields": {
+      "postal_address": "خیابان ولیعصر، پلاک ۲۱۵، طبقه سوم",
+      "city": "تهران"
+    }
+  },
+  {
+    "model": "store.address",
+    "pk": 2,
+    "fields": {
+      "postal_address": "بلوار استقلال، مجتمع فناوری",
+      "city": "مشهد"
+    }
+  },
+  {
+    "model": "store.address",
+    "pk": 3,
+    "fields": {
+      "postal_address": "خیابان سهروردی، مرکز خرید کامپیوتر",
+      "city": "اصفهان"
+    }
+  },
+
+  {
+    "model": "store.company",
+    "pk": 1,
+    "fields": {
+      "name": "دیجی‌کالا IT",
+      "address": 1
+    }
+  },
+  {
+    "model": "store.company",
+    "pk": 2,
+    "fields": {
+      "name": "فروشگاه ایران‌سیستم",
+      "address": 3
+    }
+  },
+  {
+    "model": "store.company",
+    "pk": 3,
+    "fields": {
+      "name": "پارس‌کامپیوتر",
+      "address": 2
+    }
+  },
+
+  {
+    "model": "store.category",
+    "pk": 1,
+    "fields": {
+      "name": "لپ‌تاپ"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 2,
+    "fields": {
+      "name": "قطعات کامپیوتر"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 3,
+    "fields": {
+      "name": "لوازم جانبی"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 4,
+    "fields": {
+      "name": "نرم‌افزار"
+    }
+  },
+
+  {
+    "model": "store.product",
+    "pk": 1,
+    "fields": {
+      "name": "لپ‌تاپ ایسوس VivoBook",
+      "price": 42000000,
+      "category": 1,
+      "company": 1
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 2,
+    "fields": {
+      "name": "لپ‌تاپ لنوو IdeaPad",
+      "price": 38500000,
+      "category": 1,
+      "company": 3
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 3,
+    "fields": {
+      "name": "پردازنده Intel Core i7",
+      "price": 18500000,
+      "category": 2,
+      "company": 2
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 4,
+    "fields": {
+      "name": "کارت گرافیک NVIDIA RTX 3060",
+      "price": 29500000,
+      "category": 2,
+      "company": 1
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 5,
+    "fields": {
+      "name": "ماوس گیمینگ لاجیتک",
+      "price": 950000,
+      "category": 3,
+      "company": 2
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 6,
+    "fields": {
+      "name": "کیبورد مکانیکی ردراگون",
+      "price": 2100000,
+      "category": 3,
+      "company": 3
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 7,
+    "fields": {
+      "name": "سیستم‌عامل ویندوز 11 اورجینال",
+      "price": 3200000,
+      "category": 4,
+      "company": 1
+    }
+  }
+]

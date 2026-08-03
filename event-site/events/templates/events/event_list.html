@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Event List</title>
+    <link rel="stylesheet" href="{% static 'events/style.css' %}">
+</head>
+<body dir="rtl">
+    <h1>
+        رویدادهای سال {% now 'Y' %}
+    </h1>
+
+    <div id="content">
+        {% for event in events %}
+            {% ifchanged event.month %}
+                <div class="month-title">ماه: {{ event.month }}</div>
+            {% endifchanged %}
+
+            <div class="event-card {% cycle  'row-light' 'row-dark' %}">
+                <span class="event-title">{{ event.title }}</span>
+                <span class="event-date">{{ event.date }}</span>
+                <div class="event-desc">
+                    {% if event.description %}
+                        {{ event.description }}
+                    {% else %}
+                        بدون توضیح
+                    {% endif %}
+                </div>
+            </div>
+
+        {% empty %}
+            <p class="no-events">هیچ رویدادی یافت نشد.</p>
+        {% endfor %}
+
+    </div>
+</body>
+</html>

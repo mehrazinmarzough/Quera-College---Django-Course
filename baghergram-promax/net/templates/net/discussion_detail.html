@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{{ discussion.topic }}{% endblock %}
+
+{% block content %}
+
+<h1>{{ discussion.topic }}</h1>
+<p>{{ discussion.description }}</p>
+
+<h2>پیام‌ها</h2>
+<ul>
+  {% for msg in messages %}
+    <li>
+      <strong>{{ msg.author.username }}</strong>:
+      {{ msg.content }}
+      {% if msg.reply_to %}
+        <br><em>پاسخ به: {{ msg.reply_to.content|truncatechars:50 }}</em>
+      {% endif %}
+    </li>
+  {% empty %}
+    <li>هیچ پیامی وجود ندارد.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

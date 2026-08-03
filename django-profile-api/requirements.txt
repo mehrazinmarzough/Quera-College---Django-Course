@@ -1,0 +1,5 @@
+Django>6
+asgiref==3.9.1
+sqlparse==0.5.3
+tzdata==2025.2
+djangorestframework>=3.15

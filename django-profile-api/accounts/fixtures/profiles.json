@@ -1,0 +1,26 @@
+[
+  {
+    "model": "accounts.profile",
+    "pk": 1,
+    "fields": {
+      "username": "mmd",
+      "email": "mmd@example.com",
+      "bio": "hello",
+      "avatar_url": "https://example.com/mmd.png",
+      "is_active": true,
+      "date_joined": "2026-02-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 2,
+    "fields": {
+      "username": "bagher",
+      "email": "bagher@example.com",
+      "bio": "...",
+      "avatar_url": "https://example.com/bagher.png",
+      "is_active": true,
+      "date_joined": "2026-02-02T00:00:00Z"
+    }
+  }
+]

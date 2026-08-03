@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}فروشگاه{% endblock %}</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-slate-50 text-slate-900" style="font-family: Vazirmatn, ui-sans-serif, system-ui;">
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="{% url 'store:landing' %}" class="font-semibold tracking-tight text-lg">
+        کوئرا<span class="text-slate-400"> استور</span>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a href="{% url 'store:landing' %}#categories" class="text-sm text-slate-600 hover:text-slate-900">دسته‌بندی‌ها</a>
+        <a href="{% url 'store:landing' %}#products" class="text-sm text-slate-600 hover:text-slate-900">محصولات</a>
+        <a href="/admin/" class="text-sm px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">پنل ادمین</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 py-10 text-sm text-slate-500">
+      <p class="text-center">© {% now "Y" %} کوئرا استور</p>
+    </div>
+  </footer>
+</body>
+</html>

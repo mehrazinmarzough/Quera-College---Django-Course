@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}بحث‌ها با پیام‌ها و تگ‌ها{% endblock %}
+
+{% block content %}
+<h1>بحث‌ها با پیام‌ها و تگ‌ها</h1>
+<ul>
+  {% for discussion in discussions %}
+    <li>
+      <h2>{{ discussion.topic }}</h2>
+      <p>{{ discussion.description }}</p>
+      <p>تگ‌ها: 
+        {% for tag in discussion.tags.all %}
+          <span class="badge bg-primary">#{{ tag.title }}</span>
+        {% empty %}
+          ندارد
+        {% endfor %}
+      </p>
+      <h3>پیام‌ها:</h3>
+      <ul>
+        {% for msg in discussion.prefetched_messages %}
+          <li>
+            <strong>{{ msg.author.username }}</strong>:
+            {{ msg.content }}
+            {% if msg.reply_to %}
+              <br><em>پاسخ به: {{ msg.reply_to.content|truncatechars:50 }}</em>
+            {% endif %}
+          </li>
+        {% empty %}
+          {% for msg in discussion.messages.all %}
+            <li>
+              <strong>{{ msg.author.username }}</strong>:
+              {{ msg.content }}
+              {% if msg.reply_to %}
+                <br><em>پاسخ به: {{ msg.reply_to.content|truncatechars:50 }}</em>
+              {% endif %}
+            </li>
+          {% empty %}
+            <li>پیامی وجود ندارد.</li>
+          {% endfor %}
+        {% endfor %}
+      </ul>
+    </li>
+  {% empty %}
+    <li>بحثی وجود ندارد.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

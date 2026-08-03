@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}لیست کتاب‌ها{% endblock %}
+
+{% block content %}
+    <h2>لیست کتاب‌ها</h2>
+    <div class="filters">
+        <strong>مرتب‌سازی بر اساس:</strong>
+        <a href="{% querystring sort='title' %}" {% if sort == 'title' %}class="active"{% endif %}>عنوان صعودی</a> |
+        <a href="{% querystring sort='-title' %}" {% if sort == '-title' %}class="active"{% endif %}>عنوان نزولی</a> |
+        <a href="{% querystring sort='price' %}" {% if sort == 'price' %}class="active"{% endif %}>قیمت صعودی</a> |
+        <a href="{% querystring sort='-price' %}" {% if sort == '-price' %}class="active"{% endif %}>قیمت نزولی</a> |
+        <a href="{% querystring sort='' %}" {% if not sort %}class="active"{% endif %}>پیش‌فرض</a>
+    </div>
+
+    <div class="filters">
+        <strong>فیلتر بر اساس سال انتشار</strong>
+        <a href="{% querystring year='2019' %}" {% if year == '2019' %}class="active"{% endif %}>۲۰۱۹</a> |
+        <a href="{% querystring year='2020' %}" {% if year == '2020' %}class="active"{% endif %}>۲۰۲۰</a> |
+        <a href="{% querystring year='2021' %}" {% if year == '2021' %}class="active"{% endif %}>۲۰۲۱</a> |
+        <a href="{% querystring year='2022' %}" {% if year == '2022' %}class="active"{% endif %}>۲۰۲۲</a> |
+        <a href="{% querystring year='2023' %}" {% if year == '2023' %}class="active"{% endif %}>۲۰۲۳</a> |
+        <a href="{% querystring year='' %}" {% if not year %}class="active"{% endif %}>همه سال‌ها</a>
+    </div>
+
+    <div class="book-list">
+    {% for book in books %}
+        {% include "books/partials/book_item.html" with book=book author=book.author|default:"ناشناس" %}
+    {% empty %}
+        <div class="book-list">هیچ کتابی یافت نشد.</div>
+    {% endfor %}
+    </div>
+
+{% endblock %}

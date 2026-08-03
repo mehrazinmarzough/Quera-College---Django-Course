@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}گزارش‌ها | Northgate Desk{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="grid">
+    <section>
+      <h1>تابلوی گزارش‌های عملیاتی</h1>
+      <p class="muted">در این صفحه فقط گزارش‌های عمومی برای همه قابل مشاهده‌اند. گزارش‌های خصوصی باید با منطق مجوزدهی در ویو مدیریت شوند.</p>
+      <div class="actions">
+        {% if perms.reports.add_report %}
+          <a class="btn btn-primary" href="{% url 'reports:report-create' %}">ثبت گزارش جدید</a>
+        {% endif %}
+      </div>
+    </section>
+    <section class="tile">
+      <strong>راهنما</strong>
+      <p class="muted" style="margin:10px 0 0">برای امنیت واقعی، نمایش دکمه‌ها کافی نیست؛ باید همان محدودیت‌ها در ویوها هم بررسی شوند.</p>
+    </section>
+  </div>
+
+  <div class="list">
+    {% for report in reports %}
+      <article class="entry">
+        <div class="badge">{% if report.is_public %}عمومی{% else %}خصوصی{% endif %}</div>
+        <h3 style="margin:12px 0 8px">{{ report.title }}</h3>
+        <div class="meta">
+          <span>بخش: {{ report.category }}</span>
+          <span>نویسنده: {{ report.reporter|default:'ناشناس' }}</span>
+          <span>اولویت: {{ report.priority|default:'-' }}</span>
+        </div>
+        <p style="margin:12px 0 0">{{ report.body|truncatechars:160 }}</p>
+        <div class="actions">
+          <a class="btn btn-soft" href="{% url 'reports:report-detail' report.pk %}">مشاهده</a>
+          <a class="btn btn-soft" href="{% url 'reports:report-update' report.pk %}">ویرایش</a>
+          <a class="btn btn-danger" href="{% url 'reports:report-delete' report.pk %}">حذف</a>
+        </div>
+      </article>
+    {% empty %}
+      <p class="muted">هنوز گزارشی ثبت نشده است.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

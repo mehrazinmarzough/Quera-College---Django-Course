@@ -1,0 +1,4 @@
+asgiref==3.8.1
+django>=6.0<7.0
+sqlparse==0.5.3
+tzdata==2025.2

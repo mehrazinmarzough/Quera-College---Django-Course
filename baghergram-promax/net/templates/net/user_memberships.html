@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}بحث‌های باقر{% endblock %}
+
+{% block content %}
+<h1>بحث‌های باقر</h1>
+<ul>
+  {% for membership in memberships %}
+    <li>
+      اعضای {{ membership.discussion.topic }}
+        <ul>
+          {% for user in membership.discussion.users.all %}
+            <li>
+              {{ user.username }}
+            </li>
+          {% endfor %}
+        </ul>
+    </li>
+  {% empty %}
+    <li>باقر در هیچ بحثی عضو نیست.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
+

@@ -1,0 +1,28 @@
+[
+  {
+    "model": "reports.report",
+    "pk": 1,
+    "fields": {
+      "title": "قطع موقت شبکه در ساختمان اداری",
+      "reporter": "nima",
+      "category": "network",
+      "body": "از ساعت 10:20 تا 10:45 دسترسی چند ایستگاه قطع بود.",
+      "priority": 2,
+      "is_public": true,
+      "created_at": "2026-04-01T07:00:00Z"
+    }
+  },
+  {
+    "model": "reports.report",
+    "pk": 2,
+    "fields": {
+      "title": "گزارش محرمانه آتش‌نشانی",
+      "reporter": "sara",
+      "category": "safety",
+      "body": "این گزارش فقط برای تیم بازبینی باید دیده شود.",
+      "priority": 1,
+      "is_public": false,
+      "created_at": "2026-04-02T07:00:00Z"
+    }
+  }
+]

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}حذف گزارش | Northgate Desk{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>حذف گزارش</h1>
+  <p class="muted">آیا از حذف «{{ report.title }}» مطمئن هستید؟ این عملیات قابل بازگشت نیست.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="actions">
+      <button class="btn btn-danger" type="submit">بله، حذف شود</button>
+      <a class="btn btn-soft" href="{% url 'reports:report-detail' report.pk %}">انصراف</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

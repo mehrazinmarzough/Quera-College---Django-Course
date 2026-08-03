@@ -1,0 +1,32 @@
+{% load static %}
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Northgate Desk{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">Northgate Desk<small>کنترل دسترسی، گزارش‌ها و نقش‌ها</small></div>
+      <div class="pill">Authorization first</div>
+    </header>
+
+    {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+      <div class="msg {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </div>
+</body>
+
+</html>
