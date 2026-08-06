@@ -187,7 +187,7 @@ One by one the little white lights along the Seine were coming on, and from the 
 
     def test_post_valid_input(self):
         p1 = BlogPost.objects.create(title="test", slug="new test", body="ahldask", status="published")
-        
+
         self.assertEqual(p1.short_title(), "Test")
         self.assertEqual(p1.slug_value(), "test")
         self.assertEqual(p1.reading_time(), 1)
