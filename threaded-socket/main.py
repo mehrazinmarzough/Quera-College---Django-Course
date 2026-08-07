@@ -1,3 +1,5 @@
+# main.py
+
 import socket
 import threading
 
@@ -43,11 +45,41 @@ def run_echo_server(host="127.0.0.1", port=5000, buffer_size=1024):
     Returns:
         None
     """
-    # TODO: Implement the server logic here
     # 1. Create a shutdown flag (e.g., shutdown_flag = [False])
+    shutdown_flag = [False]
+
     # 2. Create server socket with SO_REUSEADDR
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+
     # 3. Bind and listen
+    server.bind((host, port))
+    server.listen()
+
+    print(f"Server is listening on {host}:{port}...")
+
     # 4. Loop: accept clients, create daemon threads with handle_client
-    # 5. Check shutdown_flag after each accept
-    # 6. Close server socket when done
-    pass
+    try:
+        server.settimeout(1.0)
+
+        while not shutdown_flag[0]:
+            try:
+                client_socket, client_address = server.accept()
+            except socket.timeout:
+                continue
+
+            thread = threading.Thread(
+                target=handle_client,
+                args=(client_socket, buffer_size, shutdown_flag),
+                daemon=True,
+            )
+            thread.start()
+
+            # 5. Check shutdown_flag after each accept
+            if shutdown_flag[0]:
+                break
+
+    finally:
+        # 6. Close server socket when done
+        server.close()
+        print("Server shut down.")
