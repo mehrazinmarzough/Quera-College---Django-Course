@@ -4,17 +4,15 @@ import httpx
 
 
 async def fetch_one(resource: dict) -> dict:
-    name = resource['name']
     delay = resource['delay']
 
     await asyncio.sleep(delay)
 
-    answer = {
-        "name": name,
-        "delay": delay,
-        "status": "done"}
+    return {
+        **resource,
+        "status": "done",
+    }
 
-    return answer
 
 
 async def fetch_all(resources: list[dict]) -> list[dict]:
