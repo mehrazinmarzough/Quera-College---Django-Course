@@ -1,50 +1,41 @@
 import asyncio
 
+import httpx
+
 
 async def fetch_one(resource: dict) -> dict:
-    """
-    Simulate fetching one resource.
+    name = resource['name']
+    delay = resource['delay']
 
-    Expected behavior:
-    - wait for resource["delay"] seconds using asyncio.sleep
-    - return a new dict with keys: name, delay, status
-    - status must be "done"
-    """
-    # TODO: implement this function
-    raise NotImplementedError
+    await asyncio.sleep(delay)
+
+    answer = {
+        "name": name,
+        "delay": delay,
+        "status": "done"}
+
+    return answer
 
 
 async def fetch_all(resources: list[dict]) -> list[dict]:
-    """
-    Fetch all resources concurrently.
+    tasks = [fetch_one(resource) for resource in resources]
+    answers = await asyncio.gather(*tasks)
 
-    Requirements:
-    - use asyncio.gather(...)
-    - preserve input order in output
-    - return [] if resources is empty
-    """
-    # TODO: implement this function
-    raise NotImplementedError
+    return answers
 
 
 def run_fetcher(resources: list[dict]) -> list[dict]:
-    """
-    Run the async fetcher from synchronous code.
-
-    Requirements:
-    - use asyncio.run(...)
-    """
-    # TODO: implement this function
-    raise NotImplementedError
+    return asyncio.run(fetch_all(resources))
 
 
 async def fetch_url(url: str) -> dict:
-    """
-    Send an async GET request to the given URL using httpx.
+    async with httpx.AsyncClient() as client:
+        response = await client.get(url)
 
-    Requirements:
-    - use httpx.AsyncClient as an async context manager
-    - return a dict with keys: url, status_code, body_length
-    """
-    # TODO: implement this function
-    raise NotImplementedError
+    answer = {
+        "url": url,
+        "status_code": response.status_code,
+        "body_length": len(response.text)
+    }
+
+    return answer
