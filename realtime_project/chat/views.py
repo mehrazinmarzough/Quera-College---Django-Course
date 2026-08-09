@@ -1,3 +1,5 @@
 from django.shortcuts import render
 
-# Create your views here.
+
+def echo_test(request):
+    return render(request, "chat/echo_test.html")

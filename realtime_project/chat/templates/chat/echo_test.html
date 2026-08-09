@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Echo Test</title>
+</head>
+<body>
+    <h1>WebSocket Echo Test</h1>
+    <input type="text" id="messageInput" placeholder="Type a message...">
+    <button id="sendBtn">Send</button>
+    <div id="messages"></div>
+
+    <script>
+        const socket = new WebSocket("ws://" + window.location.host + "/ws/echo/");
+
+        socket.onopen = function(e) {
+            document.getElementById("messages").innerHTML += "<p>Connected</p>";
+        };
+
+        socket.onmessage = function(e) {
+            const data = JSON.parse(e.data);
+            document.getElementById("messages").innerHTML += "<p>" + data.message + "</p>";
+        };
+
+        socket.onclose = function(e) {
+            document.getElementById("messages").innerHTML += "<p>Disconnected</p>";
+        };
+
+        document.getElementById("sendBtn").onclick = function() {
+            const input = document.getElementById("messageInput");
+            socket.send(JSON.stringify({ "message": input.value }));
+            input.value = "";
+        };
+    </script>
+</body>
+</html>
