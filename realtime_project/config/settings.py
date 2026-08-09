@@ -120,3 +120,10 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 ASGI_APPLICATION = "config.asgi.application"
+
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels.layers.InMemoryChannelLayer"
+    }
+}
+

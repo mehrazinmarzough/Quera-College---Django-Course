@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat Room</title>
+    <style>
+        #messages { border: 1px solid #ccc; height: 300px; overflow-y: scroll; padding: 10px; }
+        .message { margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>Room: {{ room_name }}</h1>
+    <input type="text" id="username" placeholder="Your name" value="User">
+    <div id="messages"></div>
+    <input type="text" id="messageInput" placeholder="Type a message...">
+    <button id="sendBtn">Send</button>
+
+    <script>
+        const roomName = "{{ room_name }}";
+        const socket = new WebSocket("ws://" + window.location.host + "/ws/chat/" + roomName + "/");
+
+        socket.onmessage = function(e) {
+            const data = JSON.parse(e.data);
+            const messagesDiv = document.getElementById("messages");
+            messagesDiv.innerHTML += '<div class="message"><strong>' + data.username + ':</strong> ' + data.message + '</div>';
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        };
+
+        document.getElementById("sendBtn").onclick = function() {
+            const input = document.getElementById("messageInput");
+            const username = document.getElementById("username").value;
+            socket.send(JSON.stringify({
+                "message": input.value,
+                "username": username
+            }));
+            input.value = "";
+        };
+
+        document.getElementById("messageInput").onkeyup = function(e) {
+            if (e.key === "Enter") document.getElementById("sendBtn").click();
+        };
+    </script>
+</body>
+</html>
