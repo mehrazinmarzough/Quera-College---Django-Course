@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8"/>
+    <title>خانه - PingPong</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .home-container {
+            background-color: #1e1e1e;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #ffffff;
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .greeting {
+            font-size: 1.1rem;
+            color: #aaa;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .greeting span {
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        /* استایل فرم ورود به اتاق (کاربر لاگین شده) */
+        .room-form {
+            text-align: right;
+        }
+
+        .room-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+
+        .room-form input[type="text"] {
+            width: 100%;
+            background-color: #252526;
+            color: #ffffff;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        .room-form input[type="text"]:focus {
+            border-color: #3b82f6;
+        }
+
+        /* استایل دکمه‌ها */
+        .btn {
+            display: inline-block;
+            width: 100%;
+            background-color: #3b82f6;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            box-sizing: border-box;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            background-color: #2563eb;
+        }
+
+        .btn:active {
+            background-color: #1d4ed8;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #333;
+            color: #e0e0e0;
+        }
+
+        .btn-outline:hover {
+            background-color: #333;
+            border-color: #444;
+        }
+
+        .guest-desc {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 20px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="home-container">
+        <h1>پینگ‌پنگ</h1>
+        
+        {% if user.is_authenticated %}
+            <div class="greeting">سلام، <span>{{ user.username }}</span>!</div>
+            
+            <div class="room-form">
+                <label for="room-name-input">نام اتاق چت را وارد کنید:</label>
+                <input id="room-name-input" type="text" placeholder="مثلاً: general" autocomplete="off">
+                <button id="room-name-submit" class="btn">ورود به اتاق</button>
+            </div>
+            
+            <script>
+                document.querySelector('#room-name-input').focus();
+                
+                // امکان زدن کلید Enter برای ورود
+                document.querySelector('#room-name-input').onkeyup = function(e) {
+                    if (e.keyCode === 13) {
+                        document.querySelector('#room-name-submit').click();
+                    }
+                };
+
+                // هدایت به آدرس چت‌روم با کلیک روی دکمه
+                document.querySelector('#room-name-submit').onclick = function(e) {
+                    const roomName = document.querySelector('#room-name-input').value;
+                    if (roomName.trim() !== '') {
+                        // فرض بر این است که مسیر چت‌روم شما /chat/room_name/ است
+                        window.location.pathname = '/chat/' + roomName + '/';
+                    }
+                };
+            </script>
+
+        {% else %}
+            <div class="greeting">سلام، <span>کاربر مهمان</span>!</div>
+            
+            <p class="guest-desc">برای دسترسی به اتاق‌های چت، لطفاً وارد حساب کاربری خود شوید یا ثبت‌نام کنید.</p>
+            
+            <div class="button-group">
+                <a href="{% url 'login' %}" class="btn">ورود</a>
+                <a href="{% url 'signup' %}" class="btn btn-outline">ثبت‌نام</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
