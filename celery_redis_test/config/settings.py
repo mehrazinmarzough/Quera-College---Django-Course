@@ -126,3 +126,17 @@ CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"
 CELERY_TIMEZONE = "Asia/Tehran"
+
+
+from celery.schedules import crontab
+
+CELERY_BEAT_SCHEDULE = {
+    "generate-daily-report": {
+        "task": "orders.tasks.generate_daily_report",
+        "schedule": crontab(hour=2, minute=0),
+    },
+    "check-pending-orders": {
+        "task": "orders.tasks.check_pending_orders",
+        "schedule": 300.0,
+    },
+}
