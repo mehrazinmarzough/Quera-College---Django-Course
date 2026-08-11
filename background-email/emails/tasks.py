@@ -1,7 +1,8 @@
 import time
 from celery import shared_task
 
-# TODO: Implement send_welcome_email task here
-# - Decorate with @shared_task
-# - Simulate a delay of 3 seconds using time.sleep
-# - Return "Email sent to <email>"
+
+@shared_task
+def send_welcome_email(email):
+    time.sleep(3)
+    return f"Email sent to {email}"
