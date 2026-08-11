@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>آپلود فایل</title>
+    <style>
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #4caf50;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        .status { margin: 10px 0; font-size: 1.1em; }
+        .status.completed { color: #4caf50; }
+        .status.failed { color: #f44336; }
+    </style>
+</head>
+<body>
+    <h1>آپلود و پردازش فایل CSV</h1>
+
+    <form id="uploadForm">
+        <input type="file" id="fileInput" accept=".csv" />
+        <button type="submit">آپلود</button>
+    </form>
+
+    <div id="progressSection" style="display: none;">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill">0%</div>
+        </div>
+        <div class="status" id="statusText"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById("uploadForm");
+        const progressSection = document.getElementById("progressSection");
+        const progressFill = document.getElementById("progressFill");
+        const statusText = document.getElementById("statusText");
+
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const file = document.getElementById("fileInput").files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            const response = await fetch("/app/upload/", {
+                method: "POST",
+                body: formData,
+            });
+            const result = await response.json();
+
+            if (result.error) {
+                alert(result.error);
+                return;
+            }
+
+            progressSection.style.display = "block";
+            statusText.textContent = "در انتظار شروع پردازش...";
+
+            const source = new EventSource(result.stream_url);
+
+            source.onmessage = function (event) {
+                const data = JSON.parse(event.data);
+
+                if (data.percent !== undefined) {
+                    progressFill.style.width = data.percent + "%";
+                    progressFill.textContent = data.percent + "%";
+                }
+
+                if (data.status === "processing") {
+                    statusText.textContent =
+                        `در حال پردازش: ${data.processed} از ${data.total} ردیف`;
+                    statusText.className = "status";
+                }
+
+                if (data.status === "completed") {
+                    statusText.textContent = "پردازش با موفقیت تکمیل شد: " + data.summary;
+                    statusText.className = "status completed";
+                    source.close();
+                }
+
+                if (data.status === "failed") {
+                    statusText.textContent = "خطا: " + data.error;
+                    statusText.className = "status failed";
+                    source.close();
+                }
+            };
+
+            source.onerror = function () {
+                statusText.textContent = "اتصال قطع شد. در حال تلاش مجدد...";
+            };
+        });
+    </script>
+</body>
+</html>
