@@ -1,0 +1,32 @@
+[
+  {
+    "model": "product.product",
+    "pk": 1,
+    "fields": {
+      "name": "Laptop",
+      "description": "High performance laptop",
+      "price": "1200.00",
+      "created_at": "2026-03-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 2,
+    "fields": {
+      "name": "Smartphone",
+      "description": "Latest generation smartphone",
+      "price": "800.00",
+      "created_at": "2026-03-27T10:05:00Z"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 3,
+    "fields": {
+      "name": "Headphones",
+      "description": "Noise cancelling headphones",
+      "price": "250.00",
+      "created_at": "2026-03-27T10:10:00Z"
+    }
+  }
+]
