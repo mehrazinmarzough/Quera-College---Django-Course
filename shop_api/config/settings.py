@@ -107,23 +107,20 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+REST_FRAMEWORK = {
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.UserRateThrottle",
+        "rest_framework.throttling.AnonRateThrottle",
+    ],
+    "DEFAULT_THROTTLE_RATES": {
+        "user": "70/hour",
+        "anon": "7/hour",
+    },
+}
 
-#TODO
-# - configure Django REST Framework throttling settings
-# - add DEFAULT_THROTTLE_CLASSES
-# - include:
-#   - rest_framework.throttling.UserRateThrottle
-#   - rest_framework.throttling.AnonRateThrottle
-
-# - define DEFAULT_THROTTLE_RATES
-# - set rate limits for:
-#   - authenticated users: 70 requests per hour
-#   - anonymous users: 7 requests per hour
-
-
-#TODO
-# - configure Django caching
-# - add a "default" cache configuration
-
-# - use the FileBasedCache backend
-# - set a LOCATION for the cache
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+        "LOCATION": BASE_DIR / "django_cache",
+    }
+}
