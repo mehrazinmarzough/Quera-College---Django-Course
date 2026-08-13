@@ -1,0 +1,112 @@
+[
+  {
+    "model": "product.product",
+    "pk": 1,
+    "fields": {
+      "name": "Samsung Galaxy S23",
+      "category": "phone",
+      "price": "799.99",
+      "brand": "Samsung",
+      "is_active": true
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 2,
+    "fields": {
+      "name": "iPhone 14 Pro",
+      "category": "phone",
+      "price": "999.99",
+      "brand": "Apple",
+      "is_active": false
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 3,
+    "fields": {
+      "name": "MacBook Pro 14",
+      "category": "laptop",
+      "price": "1999.00",
+      "brand": "Apple",
+      "is_active": true
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 4,
+    "fields": {
+      "name": "Dell Inspiron 15",
+      "category": "laptop",
+      "price": "899.00",
+      "brand": "Dell",
+      "is_active": false
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 5,
+    "fields": {
+      "name": "Sony WH‑1000XM4",
+      "category": "headphones",
+      "price": "349.99",
+      "brand": "Sony",
+      "is_active": true
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 6,
+    "fields": {
+      "name": "Logitech MX Keys",
+      "category": "accessory",
+      "price": "119.99",
+      "brand": "Logitech",
+      "is_active": true
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 7,
+    "fields": {
+      "name": "Samsung QLED 55",
+      "category": "tv",
+      "price": "1299.00",
+      "brand": "Samsung",
+      "is_active": false
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 8,
+    "fields": {
+      "name": "Apple AirPods Pro 2",
+      "category": "accessory",
+      "price": "249.00",
+      "brand": "Apple",
+      "is_active": true
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 9,
+    "fields": {
+      "name": "Xiaomi Redmi Note 12",
+      "category": "phone",
+      "price": "299.99",
+      "brand": "Xiaomi",
+      "is_active": true
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 10,
+    "fields": {
+      "name": "Lenovo ThinkPad L14",
+      "category": "laptop",
+      "price": "1099.00",
+      "brand": "Lenovo",
+      "is_active": false
+    }
+  }
+]
