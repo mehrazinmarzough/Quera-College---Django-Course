@@ -1,19 +1,17 @@
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.filters import SearchFilter, OrderingFilter
 from rest_framework.generics import ListAPIView
 
+from .filters import ProductFilter
 from .models import Product
 from .serializers import ProductSerializer
 
-# TODO
-# - Import SearchFilter and OrderingFilter
-# - Import DjangoFilterBackend
-# - Import ProductFilter
-
-# - Add DjangoFilterBackend, SearchFilter, and OrderingFilter to filter_backends
-# - Connect ProductFilter using filterset_class
-# - Add search_fields to enable searching by name and brand
-# - Add ordering_fields to allow sorting by price and name
-# - Set the default ordering to name
 
 class ProductListView(ListAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
+    filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
+    filterset_class = ProductFilter
+    search_fields = ["name", "brand"]
+    ordering_fields = ["name", "price"]
+    ordering = ["name"]
