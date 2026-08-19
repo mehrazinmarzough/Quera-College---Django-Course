@@ -2,12 +2,19 @@ from accounts.models import Profile
 
 
 class ProfileMiddleware:
-    #TODO
-        # - Define __init__(self, get_response) and store get_response on the instance.
-        # - Implement __call__(self, request).
-        # - If the request has a user and the user is authenticated, try to fetch
-        #   the Profile related to that user from the database.
-        # - If the profile does not exist, set it to None.
-        # - Attach the result to the request as request.profile.
-        # - Finally call self.get_response(request) and return the response.
-    pass
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        try:
+            user = request.user
+            if user.is_authenticated:
+                profile = Profile.objects.get(user=user)
+                request.profile = profile
+            else:
+                request.profile = None
+
+        except Profile.DoesNotExist:
+            request.profile = None
+
+        return self.get_response(request)
