@@ -1,16 +1,31 @@
-from django.db import migrations
+from django.db import migrations, models
+import re
 
 
-def move_info(apps, _):
-    # TODO
-        #  - Use apps.get_model('people', 'Person') to get the historical model.
-        #  - Loop through all Person objects.
-        #  - Extract values from:
-                # person.fullname
-                # person.information
-        #  - Parse the strings and assign the extracted values to the new fields.
-        #  - Save each person.
-    pass
+def move_info(apps, schema_editor):
+    Person = apps.get_model("people", "Person")
+    previous_people = Person.objects.all()
+
+    for person in previous_people:
+        full_name = re.split(':|;', person.fullname)
+        first_name = full_name[1]
+        last_name = full_name[3]
+        person.first_name = first_name
+        person.last_name = last_name
+
+        information = re.split(':|;', person.information)
+        for i in range(len(information)):
+            if information[i] == "id_code":
+                id_code = information[i + 1]
+                person.id_code = id_code
+            elif information[i] == "born_in":
+                born_in = information[i + 1]
+                person.born_in = born_in
+            elif information[i] == "birth_year":
+                birth_year = information[i + 1]
+                person.birth_year = int(birth_year)
+
+        person.save()
 
 
 class Migration(migrations.Migration):
@@ -20,12 +35,18 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        # TODO
-            # 1. Add the new fields (first_name, last_name, id_code, born_in, birth_year)
-            #    with null=True so the migration can run even if existing rows have no values yet.
-            # 3. Add migrations.RunPython(move_info) to execute the data migration.
-            # 4. Remove the old fields:
-            #       - fullname
-            #       - information
-            # 5. Alter the new fields to remove null=True so they become required.
+        migrations.AddField('Person', 'first_name', models.CharField(max_length=30, null=True)),
+        migrations.AddField('Person', 'last_name', models.CharField(max_length=50, null=True)),
+        migrations.AddField('Person', 'id_code', models.CharField(max_length=10, null=True)),
+        migrations.AddField('Person', 'born_in', models.CharField(max_length=30, null=True)),
+        migrations.AddField('Person', 'birth_year', models.PositiveSmallIntegerField(null=True)),
+        migrations.RunPython(move_info),
+        migrations.RemoveField('Person','fullname'),
+        migrations.RemoveField('Person', 'information'),
+        migrations.AlterField('Person', 'first_name', models.CharField(max_length=30)),
+        migrations.AlterField('Person', 'last_name', models.CharField(max_length=50)),
+        migrations.AlterField('Person', 'id_code', models.CharField(max_length=10)),
+        migrations.AlterField('Person', 'born_in', models.CharField(max_length=30)),
+        migrations.AlterField('Person', 'birth_year', models.PositiveSmallIntegerField())
     ]
+
