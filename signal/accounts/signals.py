@@ -9,36 +9,35 @@ User = get_user_model()
 
 @receiver(post_save, sender=User)
 def create_profile(sender, instance, created, **kwargs):
-    #TODO
-        # This signal runs every time a User is saved.
-        # Check if the user was JUST CREATED (use the `created` flag).
-        # If it is a new user, automatically create a Profile object
-    pass
+    if created:
+        Profile.objects.create(user=instance)
 
 
 @receiver(m2m_changed, sender=Website.users.through)
 def update_bio(sender, instance, action, reverse, model, pk_set, **kwargs):
-    # This signal runs when the ManyToMany relation between
-    # Website and User changes.
+    if action in ("post_add", "post_remove", "post_clear"):
+        if reverse:
+            user = instance
+            profile = Profile.objects.get(user=user)
+            websites = Website.objects.filter(users=user).order_by('url')
+            list_of_urls = []
+            for website in websites:
+                list_of_urls.append(website.url)
+            bio = '\n'.join(list_of_urls)
+            profile.bio = bio
+            profile.save()
+        else:
+            website = instance
+            affected_users = User.objects.filter(pk__in=pk_set)
+            for user in affected_users:
+                profile = Profile.objects.get(user=user)
+                websites = Website.objects.filter(users=user).order_by('url')
+                list_of_urls = []
+                for website in websites:
+                    list_of_urls.append(website.url)
+                bio = '\n'.join(list_of_urls)
+                profile.bio = bio
+                profile.save()
 
-    #TODO
-        # Step 1:
-        # Ignore other actions and handle only:
-        # 'post_add', 'post_remove', 'post_clear'.
-
-        # Step 2:
-        # If `reverse` is True, the change was triggered from the User side.
-        # - `instance` will be the User.
-        # - Get all websites related to this user.
-        # - Order them by URL.
-        # - Join their URLs with newline characters.
-        # - Save the result into user.profile.bio.
-
-        # Step 3:
-        # If `reverse` is False, the change was triggered from the Website side.
-        # - `instance` will be the Website.
-        # - `pk_set` contains IDs of affected users.
-        # - Fetch those users.
-        # - For each user, rebuild the bio from their websites (same logic as above).
-        # - Save the updated bio to user.profile.bio.
-    pass
+    else:
+        pass
