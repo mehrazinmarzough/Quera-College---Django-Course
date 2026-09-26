@@ -1,5 +1,5 @@
 from pathlib import Path
-from django.urls import reverse_lazy
+from datetime import timedelta
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
@@ -113,10 +113,10 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": (
         "rest_framework.permissions.IsAuthenticated",
     ),
+    "DEFAULT_PAGINATION_CLASS": "core.pagination.DefaultPagination",
+    "PAGE_SIZE": 10,
+
 }
-
-
-from datetime import timedelta
 
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=5),

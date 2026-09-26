@@ -7,7 +7,6 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from apps.users.models import User
 
 
-
 class RegisterTest(TestCase):
     def test_successful_register(self):
         ...
