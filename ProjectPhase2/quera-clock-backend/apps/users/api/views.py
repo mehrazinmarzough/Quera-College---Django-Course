@@ -14,12 +14,14 @@ from apps.users.api.serializers import (
     RegisterSerializer,
     UserSerializer,
 )
+from apps.users.api.throttles import AuthRateThrottle
 from apps.users.models import User
 
 
 class RegisterAPIView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
     permission_classes = [AllowAny]
+    throttle_classes = [AuthRateThrottle]
 
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
@@ -38,6 +40,7 @@ class RegisterAPIView(generics.CreateAPIView):
 class LoginAPIView(APIView):
     permission_classes = [AllowAny]
     serializer_class = LoginSerializer
+    throttle_classes = [AuthRateThrottle]
 
     def post(self, request):
         serializer = self.serializer_class(data=request.data)
