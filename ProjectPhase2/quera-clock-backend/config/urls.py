@@ -8,6 +8,7 @@ urlpatterns = [
     path("", include("apps.workspaces.urls")),
     path("auth/", include("apps.users.urls")),
     path("api/users/", include("apps.users.api.urls")),
+    path("api/notifications/", include("apps.notifications.api.urls"))
 ]
 
 if settings.DEBUG:

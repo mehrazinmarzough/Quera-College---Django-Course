@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "apps.tags",
     "apps.time_entries",
     "apps.contact_notes",
+    "apps.notifications",
 ]
 
 MIDDLEWARE = [
