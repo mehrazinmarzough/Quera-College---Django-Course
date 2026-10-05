@@ -2,7 +2,7 @@ from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
 from apps.notifications.api.views import NotificationViewSet, NotificationListAPIView, NotificationSeenAPIView, \
-    NotificationSeenAllAPIView
+    NotificationSeenAllAPIView, NotificationStreamTokenAPIView, notification_stream
 
 router = DefaultRouter()
 router.register(
@@ -27,6 +27,14 @@ urlpatterns = [
         NotificationSeenAllAPIView.as_view(),
         name="notification-seen-all",
     ),
+
+    path("stream-token/",
+         NotificationStreamTokenAPIView.as_view(),
+         name="stream-token"),
+
+    path("stream/",
+         notification_stream,
+         name="stream"),
 
     path("", include(router.urls)),
 

@@ -1,8 +1,15 @@
+import secrets
+
+from django.core.cache import cache
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+import json
+import time
+from django.http import StreamingHttpResponse, HttpResponse
+
 
 from apps.notifications.api.serializers import NotificationSerializer
 from apps.notifications.models import Notification
@@ -94,3 +101,49 @@ class NotificationSeenAllAPIView(APIView):
         unread_notifications.update(is_read=True)
 
         return Response(data={"updated": count}, status=status.HTTP_200_OK)
+
+
+class NotificationStreamTokenAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        token = secrets.token_hex(16)
+        expires_in = 300
+
+        cache.set(
+            f"notifications:sse:{token}",
+            str(request.user.id),
+            timeout=expires_in,
+        )
+
+        return Response({
+            "token": token,
+            "expires_in": expires_in,
+        })
+
+
+def notification_stream(request):
+    token = (request.GET.get("token") or "").strip()
+    if not token:
+        return HttpResponse("Missing token.", status=401)
+
+    cached_user_id = cache.get(f"notifications:sse:{token}")
+    if not cached_user_id:
+        return HttpResponse("Invalid or expired token.", status=401)
+
+    def events():
+        last_id = None
+        for _ in range(3):
+            notification = Notification.objects.filter(user_id=cached_user_id).order_by("-created_at").first()
+            if notification and notification.id != last_id:
+                last_id = notification.id
+                payload = NotificationSerializer(notification).data
+                yield f"event: notification\ndata: {json.dumps(payload, default=str)}\n\n"
+            else:
+                yield "event: ping\ndata: {}\n\n"
+            time.sleep(0.1)
+
+    response = StreamingHttpResponse(events(), content_type="text/event-stream")
+    response["Cache-Control"] = "no-cache"
+    response["X-Accel-Buffering"] = "no"
+    return response
