@@ -150,3 +150,10 @@ CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"
 CELERY_TIMEZONE = "Asia/Tehran"
+
+CELERY_BEAT_SCHEDULE = {
+    "cleanup-read-notifications": {
+        "task": "apps.notifications.tasks.cleanup_read_notifications",
+        "schedule": 3600.0,
+    }
+}
