@@ -1,4 +1,6 @@
-from .models import Workspace, WorkspaceMembership
+from rest_framework.permissions import BasePermission
+
+from apps.workspaces.models import Workspace, WorkspaceMembership
 
 ROLE_RANK = {
     "owner": 3,
@@ -29,3 +31,9 @@ def has_workspace_role(user, workspace, minimum_role):
         return False
     return ROLE_RANK[role] >= ROLE_RANK[minimum_role]
 
+
+class CanManageWorkspace(BasePermission):
+    def has_object_permission(self, request, view, obj):
+        workspace = obj.workspace
+        user = request.user
+        return has_workspace_role(user, workspace, "admin")

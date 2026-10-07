@@ -61,7 +61,7 @@ class WorkspaceMembership(TimestampedModel):
         ADMIN = "admin", "Admin"
         MEMBER = "member", "Member"
 
-    workspace = models.ForeignKey(to=Workspace, on_delete=models.CASCADE, related_name="workspace_memberships")
+    workspace = models.ForeignKey(to=Workspace, on_delete=models.CASCADE, related_name="memberships")
     user = models.ForeignKey(to=settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="memberships")
     role = models.CharField(max_length=6, choices=Role.choices, default=Role.MEMBER)
     is_active = models.BooleanField(default=True)
