@@ -1,3 +1,5 @@
+from collections import defaultdict
+
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 from rest_framework import viewsets, status
@@ -69,3 +71,60 @@ class TimeEntryViewSet(viewsets.ModelViewSet):
         serializer = self.get_serializer(time_entry)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
+    def list(self, request, *args, **kwargs):
+        return self.grouped(request)
+
+    @action(detail=False, methods=["get"])
+    def grouped(self, request):
+        entries = self.get_queryset().order_by("-start_time")
+
+        serialized_entries = TimeEntrySerializer(
+            entries,
+            many=True,
+            context=self.get_serializer_context(),
+        ).data
+
+        grouped_entries = defaultdict(list)
+
+        for entry in serialized_entries:
+            date = entry["start_time"][:10]
+            grouped_entries[date].append(entry)
+
+        groups = []
+
+        for date in sorted(grouped_entries.keys(), reverse=True):
+            day_entries = grouped_entries[date]
+
+            total_ms = sum(
+                (entry.get("duration_seconds") or 0) * 1000
+                for entry in day_entries
+            )
+
+            groups.append({
+                "key": date,
+                "week_start": date,
+                "week_end": date,
+                "total_ms": total_ms,
+                "days": [
+                    {
+                        "key": date,
+                        "date": date,
+                        "total_ms": total_ms,
+                        "entries": day_entries,
+                    }
+                ],
+            })
+
+        server_now = timezone.now()
+
+        return Response({
+            "items_per_page": 10,
+            "current_page_items_count": len(serialized_entries),
+            "total_items": len(serialized_entries),
+            "offset": 0,
+            "next_offset": None,
+            "has_more": False,
+            "server_now_ms": int(server_now.timestamp() * 1000),
+            "server_now": server_now.isoformat(),
+            "groups": groups,
+        })
