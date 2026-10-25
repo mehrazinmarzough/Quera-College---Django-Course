@@ -1,5 +1,6 @@
 from collections import defaultdict
 
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 from rest_framework import viewsets, status
@@ -17,12 +18,68 @@ class TimeEntryViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return (
+        qs = (
             TimeEntry.objects
             .filter(user=self.request.user)
-            .select_related("workspace", "project", "user")
+            .select_related("workspace", "project", "user", "project__client")
             .prefetch_related("tags")
         )
+
+        workspace = self.request.query_params.get("workspace")
+        if workspace:
+            qs = qs.filter(workspace=workspace)
+        project = self.request.query_params.get("project")
+        project_id = self.request.query_params.get("project_id")
+        if not project and project_id:
+            project = project_id
+        if project:
+            qs = qs.filter(project=project)
+        client = self.request.query_params.get("client")
+        client_id = self.request.query_params.get("client_id")
+        if not client and client_id:
+            client = client_id
+        if client:
+            qs = qs.filter(project__client=client)
+        search = self.request.query_params.get("search")
+        if search:
+            qs = qs.filter(Q(description__icontains=search) | Q(project__name__icontains=search) | Q(tags__name__icontains=search))
+        status = self.request.query_params.get("status")
+        if status == "running":
+            qs = qs.filter(end_time__isnull=True)
+        if status == "ended":
+            qs = qs.filter(end_time__isnull=False)
+        started_after = self.request.query_params.get("started_after")
+        if started_after:
+            started_after = parse_datetime(started_after)
+            if started_after:
+                qs = qs.filter(start_time__gte=started_after)
+        started_before = self.request.query_params.get("started_before")
+        if started_before:
+            started_before = parse_datetime(started_before)
+            if started_before:
+                qs = qs.filter(start_time__lte=started_before)
+        tags = self.request.query_params.get("tags")
+        tag = self.request.query_params.get("tag")
+        tag_id = self.request.query_params.get("tag_id")
+        if not tags and tag:
+            tags = tag
+        if not tags and tag_id:
+            tags = tag
+        if tags:
+            final_tags = []
+            for t in tags:
+                final_tags.extend(t.split(","))
+
+            if final_tags:
+                qs = qs.filter(tags__in=final_tags).distinct()
+
+        ordering = self.request.query_params.get("ordering")
+        if ordering in ("start_time", "-start_time", "created_at", "-created_at"):
+            qs = qs.order_by(ordering)
+        else:
+            qs = qs.order_by("-start_time")
+
+        return qs
 
     @action(detail=False, methods=["post"])
     def start(self, request):
@@ -76,7 +133,7 @@ class TimeEntryViewSet(viewsets.ModelViewSet):
 
     @action(detail=False, methods=["get"])
     def grouped(self, request):
-        entries = self.get_queryset().order_by("-start_time")
+        entries = self.get_queryset()
 
         serialized_entries = TimeEntrySerializer(
             entries,
@@ -92,7 +149,7 @@ class TimeEntryViewSet(viewsets.ModelViewSet):
 
         groups = []
 
-        for date in sorted(grouped_entries.keys(), reverse=True):
+        for date in grouped_entries.keys():
             day_entries = grouped_entries[date]
 
             total_ms = sum(
