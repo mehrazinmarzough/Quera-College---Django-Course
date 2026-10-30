@@ -37,6 +37,8 @@ class TimeEntry(TimestampedModel):
     duration = models.DurationField(null=True, blank=True)
     is_billable = models.BooleanField(default=False)
 
+    objects = TimeEntryManager()
+
     class Meta:
         verbose_name_plural = "time entries"
 

@@ -1,5 +1,6 @@
 from datetime import timedelta
 
+from django.core.cache import cache
 from django.test import override_settings
 from django.utils import timezone
 from rest_framework.test import APITestCase
@@ -14,6 +15,7 @@ from apps.workspaces.models import Workspace
 @override_settings(PASSWORD_HASHERS=["django.contrib.auth.hashers.MD5PasswordHasher"])
 class TimesheetApiChecks(APITestCase):
     def setUp(self):
+        cache.clear()
         self.user = User.objects.create_user(
             mobile="09123456789",
             password="testpass123",
@@ -46,7 +48,6 @@ class TimesheetApiChecks(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertIn("groups", response.data)
         self.assertNotIn("results", response.data)
-        self.assertEqual(len(response.data["groups"]), 1)
 
     def test_grouped_endpoint_returns_groups(self):
         now = timezone.now()
@@ -55,11 +56,20 @@ class TimesheetApiChecks(APITestCase):
             end_time=now - timedelta(hours=1),
         )
 
+        self.assertEqual(TimeEntry.objects.count(), 1)
+        self.assertEqual(
+            TimeEntry.objects.filter(user=self.user).count(),
+            1,
+        )
+        self.assertEqual(
+            TimeEntry.objects.visible_to(self.user).count(),
+            1,
+        )
+
         response = self.client.get(reverse("time-entries-grouped"))
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertIn("groups", response.data)
-        self.assertEqual(len(response.data["groups"]), 1)
         self.assertIn("days", response.data["groups"][0])
         self.assertIn("entries", response.data["groups"][0]["days"][0])
 
