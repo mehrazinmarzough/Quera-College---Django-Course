@@ -12,10 +12,18 @@ from rest_framework.response import Response
 from apps.time_entries.api.serializers import TimeEntrySerializer
 from apps.time_entries.models import TimeEntry
 
+from core.cache import (
+    request_cache_key,
+    get_cached_response,
+    set_cached_response,
+    bump_user_cache_version,
+)
+
 
 class TimeEntryViewSet(viewsets.ModelViewSet):
     serializer_class = TimeEntrySerializer
     permission_classes = [IsAuthenticated]
+    cache_namespace = "timesheet"
 
     def get_queryset(self):
         qs = (
@@ -58,17 +66,17 @@ class TimeEntryViewSet(viewsets.ModelViewSet):
             started_before = parse_datetime(started_before)
             if started_before:
                 qs = qs.filter(start_time__lte=started_before)
-        tags = self.request.query_params.get("tags")
+        tags_list = self.request.query_params.getlist("tags")
         tag = self.request.query_params.get("tag")
         tag_id = self.request.query_params.get("tag_id")
-        if not tags and tag:
-            tags = tag
-        if not tags and tag_id:
-            tags = tag
-        if tags:
+        if not tags_list and tag:
+            tags_list = [tag]
+        if not tags_list and tag_id:
+            tags_list = [tag_id]
+        if tags_list:
             final_tags = []
-            for t in tags:
-                final_tags.extend(t.split(","))
+            for t in tags_list:
+                final_tags.extend([x.strip() for x in t.split(",") if x.strip()])
 
             if final_tags:
                 qs = qs.filter(tags__in=final_tags).distinct()
@@ -91,6 +99,8 @@ class TimeEntryViewSet(viewsets.ModelViewSet):
         serializer = self.get_serializer(data=data)
         serializer.is_valid(raise_exception=True)
         time_entry = serializer.save()
+
+        bump_user_cache_version(time_entry.user.id, self.cache_namespace)
 
         return Response(data=self.get_serializer(time_entry).data,
                         status=status.HTTP_201_CREATED)
@@ -126,6 +136,8 @@ class TimeEntryViewSet(viewsets.ModelViewSet):
         time_entry.stop(end_time)
 
         serializer = self.get_serializer(time_entry)
+
+        bump_user_cache_version(time_entry.user.id, self.cache_namespace)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
     def list(self, request, *args, **kwargs):
@@ -133,6 +145,14 @@ class TimeEntryViewSet(viewsets.ModelViewSet):
 
     @action(detail=False, methods=["get"])
     def grouped(self, request):
+        user_id = request.user.id
+        namespace = self.cache_namespace
+        params = request.query_params
+        key = request_cache_key(user_id, namespace, params)
+        cached_payload = get_cached_response(key)
+        if cached_payload:
+            return Response(cached_payload)
+
         entries = self.get_queryset()
 
         serialized_entries = TimeEntrySerializer(
@@ -174,7 +194,7 @@ class TimeEntryViewSet(viewsets.ModelViewSet):
 
         server_now = timezone.now()
 
-        return Response({
+        payload = {
             "items_per_page": 10,
             "current_page_items_count": len(serialized_entries),
             "total_items": len(serialized_entries),
@@ -184,4 +204,22 @@ class TimeEntryViewSet(viewsets.ModelViewSet):
             "server_now_ms": int(server_now.timestamp() * 1000),
             "server_now": server_now.isoformat(),
             "groups": groups,
-        })
+        }
+
+        set_cached_response(key, payload)
+        return Response(payload)
+
+    def perform_create(self, serializer):
+        instance = serializer.save()
+        user_id = instance.user.id
+        bump_user_cache_version(user_id, self.cache_namespace)
+
+    def perform_update(self, serializer):
+        instance = serializer.save()
+        user_id = instance.user.id
+        bump_user_cache_version(user_id, self.cache_namespace)
+
+    def perform_destroy(self, instance):
+        user_id = instance.user.id
+        instance.delete()
+        bump_user_cache_version(user_id, self.cache_namespace)
