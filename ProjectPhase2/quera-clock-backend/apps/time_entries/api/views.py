@@ -28,7 +28,7 @@ class TimeEntryViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         qs = (
             TimeEntry.objects
-            .filter(user=self.request.user)
+            .visible_to(self.request.user)
             .select_related("workspace", "project", "user", "project__client")
             .prefetch_related("tags")
         )
@@ -107,7 +107,7 @@ class TimeEntryViewSet(viewsets.ModelViewSet):
 
     @action(detail=False, methods=["get"])
     def running(self, request):
-        time_entry = self.get_queryset().filter(end_time__isnull=True).first()
+        time_entry = self.get_queryset().running().first()
         if not time_entry:
             return Response(status=status.HTTP_204_NO_CONTENT)
 

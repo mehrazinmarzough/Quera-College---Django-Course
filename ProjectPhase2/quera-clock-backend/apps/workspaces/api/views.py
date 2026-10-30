@@ -17,11 +17,7 @@ class WorkspaceViewSet(viewsets.ModelViewSet):
     parser_classes = [JSONParser, MultiPartParser, FormParser]
 
     def get_queryset(self):
-        user = self.request.user
-        workspaces = Workspace.objects.filter(
-            memberships__user=user,
-            memberships__is_deleted=False,
-        )
+        workspaces = Workspace.objects.visible_to(self.request.user)
         search = self.request.query_params.get("search")
         ordering = self.request.query_params.get("ordering")
         if search:
@@ -47,8 +43,7 @@ class WorkspaceMembershipViewSet(viewsets.ModelViewSet):
     parser_classes = [JSONParser, MultiPartParser, FormParser]
 
     def get_queryset(self):
-        user = self.request.user
-        visible_workspaces = Workspace.objects.filter(memberships__user=user, memberships__is_deleted=False)
+        visible_workspaces = Workspace.objects.visible_to(self.request.user)
         memberships = WorkspaceMembership.objects.filter(workspace__in=visible_workspaces, is_deleted=False)
 
         workspace_id = self.request.query_params.get("workspace")

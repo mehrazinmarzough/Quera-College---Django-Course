@@ -9,13 +9,16 @@ class WorkspaceQuerySet(SoftDeleteQuerySet):
     def visible_to(self, user):
         if not user or not user.is_authenticated:
             return self.none()
-        return self.active().filter(workspace__memberships__user=user, workspace__memberships__is_active=True,
-                                    workspace__memberships__is_deleted=False)
+
+        return self.active().filter(
+            memberships__user=user,
+            memberships__is_active=True,
+            memberships__is_deleted=False,
+        ).distinct()
 
 
-# class WorkspaceManager(SoftDeleteManager.from_queryset(WorkspaceQuerySet)):
-#     def get_queryset(self):
-#         return super().get_queryset().visible_to()
+class WorkspaceManager(SoftDeleteManager.from_queryset(WorkspaceQuerySet)):
+    pass
 
 
 class WorkspaceMembershipQuerySet(SoftDeleteQuerySet):
@@ -30,8 +33,7 @@ class WorkspaceMembershipQuerySet(SoftDeleteQuerySet):
 
 
 class WorkspaceMembershipManager(SoftDeleteManager.from_queryset(WorkspaceMembershipQuerySet)):
-    def get_queryset(self):
-        return super().get_queryset().for_user()
+    pass
 
 
 class Workspace(TimestampedModel):

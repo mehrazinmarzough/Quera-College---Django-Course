@@ -34,7 +34,7 @@ class TagViewSet(viewsets.ModelViewSet):
     def _notify_workspace_members(self, workspace, title, body, event_type):
         users = User.objects.filter(workspace_memberships__workspace=workspace,
                                     is_active=True,
-                                    workspace_memberships__is_active=True)
+                                    workspace_memberships__is_active=True).distinct()
         for user in users:
             create_notification(user=user,
                                 title=title,

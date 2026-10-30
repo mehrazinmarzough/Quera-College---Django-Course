@@ -22,9 +22,8 @@ class TimeEntryQuerySet(SoftDeleteQuerySet):
         return self.filter(end_time__isnull=True)
 
 
-# class TimeEntryManager(SoftDeleteManager.from_queryset(TimeEntryQuerySet)):
-#     def get_queryset(self):
-#         return super().get_queryset().visible_to()
+class TimeEntryManager(SoftDeleteManager.from_queryset(TimeEntryQuerySet)):
+    pass
 
 
 class TimeEntry(TimestampedModel):

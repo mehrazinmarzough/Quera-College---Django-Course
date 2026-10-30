@@ -8,16 +8,16 @@ from django.db.models import Q
 class ProjectQuerySet(SoftDeleteQuerySet):
     def visible_to(self, user):
         if not user or not user.is_authenticated: return self.none()
-        return self.active().filter(workspace__memberships__user=user, workspace__memberships__is_active=True,
-                                    workspace__memberships__is_deleted=False)
+        return self.active().filter(workspace__memberships__user=user,
+                                    workspace__memberships__is_active=True,
+                                    workspace__memberships__is_deleted=False).distinct()
 
     def not_archived(self):
         return super().filter(is_archived=False)
 
 
 class ProjectManager(SoftDeleteManager.from_queryset(ProjectQuerySet)):
-    def get_queryset(self):
-        return super().get_queryset().visible_to()
+    pass
 
 
 class Project(TimestampedModel):

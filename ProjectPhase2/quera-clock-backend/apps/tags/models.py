@@ -8,13 +8,13 @@ class TagQuerySet(SoftDeleteQuerySet):
     def visible_to(self, user):
         if not user or not user.is_authenticated:
             return self.none()
-        return self.active().filter(workspace__memberships__user=user, workspace__memberships__is_active=True,
-                                    workspace__memberships__is_deleted=False)
+        return self.active().filter(workspace__memberships__user=user,
+                                    workspace__memberships__is_active=True,
+                                    workspace__memberships__is_deleted=False).distinct()
 
 
 class TagManager(SoftDeleteManager.from_queryset(TagQuerySet)):
-    def get_queryset(self):
-        return super().get_queryset().visible_to()
+    pass
 
 
 class Tag(TimestampedModel):
