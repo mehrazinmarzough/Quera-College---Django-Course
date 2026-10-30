@@ -1,11 +1,9 @@
 from pathlib import Path
 from datetime import timedelta
 
-BASE_DIR = Path(__file__).resolve().parents[2]
+import environ
 
-SECRET_KEY = "quera-clock-local-development-secret-key-with-safe-length"
-DEBUG = False
-ALLOWED_HOSTS = []
+BASE_DIR = Path(__file__).resolve().parents[2]
 
 INSTALLED_APPS = [
     "unfold",
@@ -67,13 +65,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
-
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
-}
 
 AUTH_PASSWORD_VALIDATORS = []
 AUTH_USER_MODEL = "users.User"
